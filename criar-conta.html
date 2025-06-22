@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar Informações Pessoais</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        input[type="date"], select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: #f8f8f8;
+        }
+
+        select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2212%22%20height%3D%2212%22%20xmlns%3A%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3A%3D%220%200%2012%2012%22%20fill%3A%3D%22%23333%22%3E%3Cpath%20d%3A%3D%22M6%209L2%205h8z%22%2F%3E%3C%2Fsvg%3E');
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-color: #fff;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #e7eaf1;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+        .container {
+            text-align: center;
+            background: #fff;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 400;
+            color: #555;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .button {
+            width: 100%;
+            padding: 15px;
+            font-size: 1rem;
+            text-decoration: none;
+            color: white;
+            background-color: #007bff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 10px;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+    
+        .button:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px);
+        }
+        .back-button {
+            background-color: #ff5733;
+        }
+        .back-button:hover {
+            background-color: #e14d2a;
+        }
+    </style>
+</head>
+  <body>
+  <div class="container">
+      <h1>Adicionar Informações</h1>
+      <form id="addInfoForm">
+          <div class="form-group">
+              <label for="newName">Nome:</label>
+              <input type="text" id="newName" name="newName" required>
+          </div>
+          <div class="form-group">
+              <label for="fatherName">Nome do Pai:</label>
+              <input type="text" id="fatherName" name="fatherName">
+          </div>
+          <div class="form-group">
+              <label for="motherName">Nome da Mãe:</label>
+              <input type="text" id="motherName" name="motherName">
+          </div>
+          <div class="form-group">
+              <label for="birthdate">Data de Nascimento:</label>
+              <input type="date" id="birthdate" name="birthdate">
+          </div>
+          <div class="form-group">
+              <label for="gender">Sexo:</label>
+              <select id="gender" name="gender">
+                  <option value="">Selecione...</option>
+                  <option value="Masculino">Masculino</option>
+                  <option value="Feminino">Feminino</option>
+                  <option value="Outro">Outro</option>
+              </select>
+          </div>
+          <div class="form-group">
+              <label for="singleName">Single (Primeiro Nome):</label>
+              <input type="text" id="singleName" name="singleName">
+          </div>
+          <div class="buttons-container">
+              <button type="submit" class="button">Adicionar</button>
+              <button type="button" class="button back-button" onclick="window.location.href='index.html';">Voltar</button>
+          </div>
+      </form>
+  </div>
+    <script>
+        document.getElementById('addInfoForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Coletando os dados dos novos campos do formulário
+            var newName = document.getElementById('newName').value;
+            var fatherName = document.getElementById('fatherName').value;
+            var motherName = document.getElementById('motherName').value;
+            var birthDate = document.getElementById('birthdate').value;
+            var gender = document.getElementById('gender').value;
+            var single = newName.split(" ")[0]; // Primeiro nome
+
+            // Criando um objeto FormData para enviar os dados do formulário
+            var formData = new FormData();
+            formData.append('newName', newName);
+            formData.append('fatherName', fatherName);
+            formData.append('motherName', motherName);
+            formData.append('birthDate', birthDate);
+            formData.append('gender', gender);
+            formData.append('single', single);
+
+            // Fazendo a solicitação AJAX
+            fetch('/add-info.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if(response.ok) {
+                    return response.text();
+                } else {
+                    throw new Error('Algo deu errado no servidor.');
+                }
+            })
+            .then(data => {
+                // Aqui você pode lidar com a resposta do servidor
+                console.log(data);
+                alert('Informações adicionadas com sucesso!');
+            })
+            .catch((error) => {
+                console.error('Erro:', error);
+                alert('Erro ao adicionar informações.');
+            });
+        });
+    </script>
+</body>
+</html>
