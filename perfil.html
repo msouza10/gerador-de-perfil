@@ -59,7 +59,7 @@
                 var html = await response.text();
 
                 html = html.split('{{NOME}}').join(nome);
-                html = html.split('{{SINGLE}}').join(single);
+                html = html.split('{{SINGLE}}').join(single.toLowerCase());
                 html = html.split('{{RA}}').join(ra);
                 html = html.split('{{SEXO}}').join(sexo);
                 html = html.split('{{DATA}}').join(data);

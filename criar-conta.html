@@ -122,7 +122,7 @@
               </select>
           </div>
           <div class="form-group">
-              <label for="singleName">Single (Primeiro Nome):</label>
+              <label for="singleName">Single (Primeiro Nome em):</label>
               <input type="text" id="singleName" name="singleName">
           </div>
           <div class="form-group">
@@ -139,12 +139,13 @@
         document.getElementById('addInfoForm').addEventListener('submit', function(event) {
             event.preventDefault();
 
-            var newName    = document.getElementById('newName').value.trim().toUpperCase();
+            var rawName    = document.getElementById('newName').value.trim();
+            var newName    = rawName.toUpperCase();
             var fatherName = document.getElementById('fatherName').value.trim().toUpperCase();
             var motherName = document.getElementById('motherName').value.trim().toUpperCase();
             var birthDate  = document.getElementById('birthdate').value;
             var gender     = document.getElementById('gender').value;
-            var single     = newName.split(' ')[0];
+            var single     = rawName.split(' ')[0];
             var initial    = document.getElementById('initial').value.trim().toUpperCase();
 
             if (!initial) {
