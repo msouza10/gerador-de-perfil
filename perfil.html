@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carregando perfil...</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e7eaf1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+        .loading {
+            text-align: center;
+        }
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid #ccc;
+            border-top-color: #007bff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading">
+        <div class="spinner"></div>
+        <p>Gerando seu perfil...</p>
+    </div>
+    <script>
+        (async function () {
+            var nome   = sessionStorage.getItem('perfil_nome')   || '';
+            var single = sessionStorage.getItem('perfil_single') || '';
+            var ra     = sessionStorage.getItem('perfil_ra')     || '';
+            var sexo   = sessionStorage.getItem('perfil_sexo')   || '';
+            var data   = sessionStorage.getItem('perfil_data')   || '';
+            var pai    = sessionStorage.getItem('perfil_pai')    || '';
+            var mae    = sessionStorage.getItem('perfil_mae')    || '';
+
+            if (!nome) {
+                window.location.href = 'criar-conta.html';
+                return;
+            }
+
+            try {
+                var response = await fetch('template.html');
+                if (!response.ok) throw new Error('Não foi possível carregar o template.');
+                var html = await response.text();
+
+                html = html.split('{{NOME}}').join(nome);
+                html = html.split('{{SINGLE}}').join(single);
+                html = html.split('{{RA}}').join(ra);
+                html = html.split('{{SEXO}}').join(sexo);
+                html = html.split('{{DATA}}').join(data);
+                html = html.split('{{PAI}}').join(pai);
+                html = html.split('{{MAE}}').join(mae);
+
+                document.open();
+                document.write(html);
+                document.close();
+            } catch (err) {
+                document.body.innerHTML = '<div style="text-align:center;padding:40px"><h2>Erro ao gerar perfil</h2><p>' + err.message + '</p><a href="criar-conta.html">Tentar novamente</a></div>';
+            }
+        })();
+    </script>
+</body>
+</html>

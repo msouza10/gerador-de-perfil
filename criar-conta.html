@@ -135,44 +135,30 @@
         document.getElementById('addInfoForm').addEventListener('submit', function(event) {
             event.preventDefault();
 
-            // Coletando os dados dos novos campos do formulário
-            var newName = document.getElementById('newName').value;
-            var fatherName = document.getElementById('fatherName').value;
-            var motherName = document.getElementById('motherName').value;
-            var birthDate = document.getElementById('birthdate').value;
-            var gender = document.getElementById('gender').value;
-            var single = newName.split(" ")[0]; // Primeiro nome
+            var newName    = document.getElementById('newName').value.trim().toUpperCase();
+            var fatherName = document.getElementById('fatherName').value.trim().toUpperCase();
+            var motherName = document.getElementById('motherName').value.trim().toUpperCase();
+            var birthDate  = document.getElementById('birthdate').value;
+            var gender     = document.getElementById('gender').value;
+            var single     = newName.split(' ')[0];
 
-            // Criando um objeto FormData para enviar os dados do formulário
-            var formData = new FormData();
-            formData.append('newName', newName);
-            formData.append('fatherName', fatherName);
-            formData.append('motherName', motherName);
-            formData.append('birthDate', birthDate);
-            formData.append('gender', gender);
-            formData.append('single', single);
+            var formattedDate = '';
+            if (birthDate) {
+                var parts = birthDate.split('-');
+                formattedDate = parts[2] + '/' + parts[1] + '/' + parts[0];
+            }
 
-            // Fazendo a solicitação AJAX
-            fetch('/add-info.php', {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => {
-                if(response.ok) {
-                    return response.text();
-                } else {
-                    throw new Error('Algo deu errado no servidor.');
-                }
-            })
-            .then(data => {
-                // Aqui você pode lidar com a resposta do servidor
-                console.log(data);
-                alert('Informações adicionadas com sucesso!');
-            })
-            .catch((error) => {
-                console.error('Erro:', error);
-                alert('Erro ao adicionar informações.');
-            });
+            var ra = Math.floor(Math.random() * 1000) + 4442000;
+
+            sessionStorage.setItem('perfil_nome',   newName);
+            sessionStorage.setItem('perfil_single', single);
+            sessionStorage.setItem('perfil_ra',     ra);
+            sessionStorage.setItem('perfil_sexo',   gender);
+            sessionStorage.setItem('perfil_data',   formattedDate);
+            sessionStorage.setItem('perfil_pai',    fatherName);
+            sessionStorage.setItem('perfil_mae',    motherName);
+
+            window.location.href = 'perfil.html';
         });
     </script>
 </body>
