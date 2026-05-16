@@ -125,6 +125,10 @@
               <label for="singleName">Single (Primeiro Nome):</label>
               <input type="text" id="singleName" name="singleName">
           </div>
+          <div class="form-group">
+              <label for="initial">Iniciais (ex: AP):</label>
+              <input type="text" id="initial" name="initial" maxlength="4" placeholder="Ex: AP">
+          </div>
           <div class="buttons-container">
               <button type="submit" class="button">Adicionar</button>
               <button type="button" class="button back-button" onclick="window.location.href='index.html';">Voltar</button>
@@ -141,6 +145,12 @@
             var birthDate  = document.getElementById('birthdate').value;
             var gender     = document.getElementById('gender').value;
             var single     = newName.split(' ')[0];
+            var initial    = document.getElementById('initial').value.trim().toUpperCase();
+
+            if (!initial) {
+                var parts2 = newName.split(' ');
+                initial = parts2.map(function(p) { return p[0]; }).filter(Boolean).slice(0, 2).join('');
+            }
 
             var formattedDate = '';
             if (birthDate) {
@@ -150,13 +160,14 @@
 
             var ra = Math.floor(Math.random() * 1000) + 4442000;
 
-            sessionStorage.setItem('perfil_nome',   newName);
-            sessionStorage.setItem('perfil_single', single);
-            sessionStorage.setItem('perfil_ra',     ra);
-            sessionStorage.setItem('perfil_sexo',   gender);
-            sessionStorage.setItem('perfil_data',   formattedDate);
-            sessionStorage.setItem('perfil_pai',    fatherName);
-            sessionStorage.setItem('perfil_mae',    motherName);
+            sessionStorage.setItem('perfil_nome',    newName);
+            sessionStorage.setItem('perfil_single',  single);
+            sessionStorage.setItem('perfil_ra',      ra);
+            sessionStorage.setItem('perfil_sexo',    gender);
+            sessionStorage.setItem('perfil_data',    formattedDate);
+            sessionStorage.setItem('perfil_pai',     fatherName);
+            sessionStorage.setItem('perfil_mae',     motherName);
+            sessionStorage.setItem('perfil_initial', initial);
 
             window.location.href = 'perfil.html';
         });

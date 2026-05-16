@@ -39,13 +39,14 @@
     </div>
     <script>
         (async function () {
-            var nome   = sessionStorage.getItem('perfil_nome')   || '';
-            var single = sessionStorage.getItem('perfil_single') || '';
-            var ra     = sessionStorage.getItem('perfil_ra')     || '';
-            var sexo   = sessionStorage.getItem('perfil_sexo')   || '';
-            var data   = sessionStorage.getItem('perfil_data')   || '';
-            var pai    = sessionStorage.getItem('perfil_pai')    || '';
-            var mae    = sessionStorage.getItem('perfil_mae')    || '';
+            var nome    = sessionStorage.getItem('perfil_nome')    || '';
+            var single  = sessionStorage.getItem('perfil_single')  || '';
+            var ra      = sessionStorage.getItem('perfil_ra')      || '';
+            var sexo    = sessionStorage.getItem('perfil_sexo')    || '';
+            var data    = sessionStorage.getItem('perfil_data')    || '';
+            var pai     = sessionStorage.getItem('perfil_pai')     || '';
+            var mae     = sessionStorage.getItem('perfil_mae')     || '';
+            var initial = sessionStorage.getItem('perfil_initial') || '';
 
             if (!nome) {
                 window.location.href = 'criar-conta.html';
@@ -64,6 +65,7 @@
                 html = html.split('{{DATA}}').join(data);
                 html = html.split('{{PAI}}').join(pai);
                 html = html.split('{{MAE}}').join(mae);
+                html = html.split('{{INITIAL}}').join(initial);
 
                 document.open();
                 document.write(html);
