@@ -419,9 +419,10 @@
 
             dropdown_open.push({id, open: false});
 
-            let dropdown_content = document.querySelector(id).querySelector('ul');
+            let fragment = '#' + id.split('#')[1];
+            let dropdown_content = document.querySelector(fragment).querySelector('ul');
 
-            var subComPai = $(id).attr("data-subComPai");
+            var subComPai = $(fragment).attr("data-subComPai");
 
             if (subComPai !== '1') {
 
