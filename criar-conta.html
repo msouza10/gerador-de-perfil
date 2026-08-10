@@ -60,6 +60,26 @@
             border: 1px solid #ccc;
             border-radius: 5px;
         }
+        .ra-options {
+            display: flex;
+            gap: 16px;
+            margin: 8px 0 10px;
+            text-align: left;
+        }
+        .ra-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            color: #555;
+            cursor: pointer;
+        }
+        .ra-option input {
+            margin: 0;
+        }
+        #specificRa {
+            display: none;
+        }
         .button {
             width: 100%;
             padding: 15px;
@@ -129,6 +149,22 @@
               <label for="initial">Iniciais (ex: AP):</label>
               <input type="text" id="initial" name="initial" maxlength="4" placeholder="Ex: AP">
           </div>
+          <div class="form-group">
+              <label>RA:</label>
+              <div class="ra-options">
+                  <label class="ra-option">
+                      <input type="radio" name="raMode" value="generate" checked>
+                      Gerar automaticamente
+                  </label>
+                  <label class="ra-option">
+                      <input type="radio" name="raMode" value="specific">
+                      Informar um RA
+                  </label>
+              </div>
+              <input type="text" id="specificRa" name="specificRa" inputmode="numeric"
+                     pattern="[0-9]{4,12}" maxlength="12"
+                     placeholder="Digite o RA (somente números)">
+          </div>
           <div class="buttons-container">
               <button type="submit" class="button">Adicionar</button>
               <button type="button" class="button back-button" onclick="window.location.href='index.html';">Voltar</button>
@@ -136,6 +172,18 @@
       </form>
   </div>
     <script>
+        var specificRaInput = document.getElementById('specificRa');
+        var raModeInputs = document.querySelectorAll('input[name="raMode"]');
+
+        raModeInputs.forEach(function (input) {
+            input.addEventListener('change', function () {
+                var useSpecificRa = this.value === 'specific';
+                specificRaInput.style.display = useSpecificRa ? 'block' : 'none';
+                specificRaInput.required = useSpecificRa;
+                if (!useSpecificRa) specificRaInput.value = '';
+            });
+        });
+
         document.getElementById('addInfoForm').addEventListener('submit', function(event) {
             event.preventDefault();
 
@@ -159,7 +207,17 @@
                 formattedDate = parts[2] + '/' + parts[1] + '/' + parts[0];
             }
 
-            var ra = Math.floor(Math.random() * 1000) + 4442000;
+            var raMode     = document.querySelector('input[name="raMode"]:checked').value;
+            var specificRa = specificRaInput.value.trim();
+            var ra         = raMode === 'specific'
+                ? specificRa
+                : Math.floor(Math.random() * 1000) + 4442000;
+
+            if (raMode === 'specific' && !/^\d{4,12}$/.test(specificRa)) {
+                alert('Informe um RA válido com 4 a 12 números.');
+                specificRaInput.focus();
+                return;
+            }
 
             sessionStorage.setItem('perfil_nome',    newName);
             sessionStorage.setItem('perfil_single',  single);
